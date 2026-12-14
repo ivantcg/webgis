@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Web GIS - Kabupaten Kendal (2025–2026)</title>
+
+  <!-- SEO & Metadata -->
+  <meta name="description" content="Dashboard Web GIS Kependudukan Kabupaten Kendal - UTS SIG 5B">
+  <meta name="author" content="Ivan Fatechah - 23670160">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/favicon.ico">
+
+  <!-- Local Third-Party Libraries -->
+  <link rel="stylesheet" href="assets/libs/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/libs/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/libs/apexcharts/apexcharts.css">
+  <link rel="stylesheet" href="assets/libs/flatpickr/flatpickr.min.css">
+
+  <!-- Main Design System & Custom Stylesheet -->
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+
+<body>
+
+  <!-- ==========================================
+         START: Sidebar / Navbar Component
+         ========================================== -->
+  <div class="sidebar-wrapper" id="sidebar">
+    <a href="index.html" class="sidebar-brand">
+      <i class="bi bi-map-fill"></i>
+      <span>SIKENDAL</span>
+    </a>
+
+    <div class="flex-grow-1 overflow-y-auto">
+      <!-- 1. Navigasi Peta -->
+      <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Navigasi Peta</div>
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-menu-item">
+            <a href="index.html" class="sidebar-menu-link active" id="menu-overview">
+              <i class="bi bi-grid-fill"></i>
+              <span>Dashboard GIS</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="peta.html" target="_blank" class="sidebar-menu-link">
+              <i class="bi bi-globe-americas"></i>
+              <span>Peta Interaktif QGIS</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 2. Indikator Kependudukan -->
+      <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Indikator Kependudukan</div>
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-menu-item">
+            <a href="jp.html" class="sidebar-menu-link">
+              <i class="bi bi-people-fill"></i>
+              <span>Jumlah Penduduk</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="lpp.html" class="sidebar-menu-link">
+              <i class="bi bi-graph-up-arrow"></i>
+              <span>Laju Pertumbuhan</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="kp.html" class="sidebar-menu-link">
+              <i class="bi bi-grid-3x3-gap-fill"></i>
+              <span>Kepadatan Penduduk</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="rjk.html" class="sidebar-menu-link">
+              <i class="bi bi-gender-ambiguous"></i>
+              <span>Rasio Jenis Kelamin</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 3. Analisis dan Informasi -->
+      <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Analisis dan Informasi</div>
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-menu-item">
+            <a href="#section-klasifikasi" class="sidebar-menu-link">
+              <i class="bi bi-layers-half"></i>
+              <span>Klasifikasi Kepadatan</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="#section-metodologi" class="sidebar-menu-link">
+              <i class="bi bi-journal-richtext"></i>
+              <span>Definisi &amp; Interpretasi</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="#section-sumber-data" class="sidebar-menu-link">
+              <i class="bi bi-database-fill-check"></i>
+              <span>Sumber Data</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 4. Pengaturan -->
+      <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Pengaturan</div>
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-menu-item">
+            <a href="#section-profil" class="sidebar-menu-link" data-bs-toggle="modal" data-bs-target="#modalProfil">
+              <i class="bi bi-person-badge"></i>
+              <span>Profil Pengguna</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="#section-akun" class="sidebar-menu-link" data-bs-toggle="modal" data-bs-target="#modalAkun">
+              <i class="bi bi-gear-fill"></i>
+              <span>Pengaturan Akun</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Sidebar Footer Profile -->
+    <div class="sidebar-profile">
+      <img src="assets/images/foto profil.png" alt="Ivan Fatechah" class="sidebar-profile-img"
+        onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop'">
+      <div class="sidebar-profile-info">
+        <div class="sidebar-profile-name">Ivan Fatechah</div>
+        <div class="sidebar-profile-email">NPM: 23670160</div>
+      </div>
+    </div>
+  </div>
+  <!-- ==========================================
+         END: Sidebar Component
+         ========================================== -->
+
+
+  <!-- ==========================================
+         START: Main Content Area
+         ========================================== -->
+  <div class="main-wrapper">
+
+    <!-- START: Top Navbar -->
+    <header class="navbar-custom">
+      <div class="navbar-left">
+        <button class="btn-desktop-toggle d-none d-xl-flex align-items-center justify-content-center me-3"
+          id="desktop-sidebar-toggle" aria-label="Minimize Sidebar">
+          <i class="bi bi-chevron-bar-left"></i>
+        </button>
+        <button class="sidebar-toggle-btn me-2" id="sidebar-toggle" aria-label="Toggle Navigation">
+          <i class="bi bi-list"></i>
+        </button>
+
+        <!-- Quick Actions Dropdown (Layer Tematik) -->
+        <div class="dropdown ms-2">
+          <button class="btn-quick-action dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+            id="quick-actions-dropdown">
+            <i class="bi bi-layers-fill"></i>
+            <span>Layer Peta Tematik</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-quick-action" aria-labelledby="quick-actions-dropdown">
+            <li class="dropdown-header">Indikator Kependudukan (2025–2026)</li>
+            <li><a class="dropdown-item" href="qgis2web_2026_11_16-09_15_44_260000/index.html" target="_blank"><i class="bi bi-people"></i> Jumlah Penduduk</a></li>
+            <li><a class="dropdown-item" href="qgis2web_2026_11_16-09_15_44_260000/index.html" target="_blank"><i class="bi bi-graph-up"></i> Laju Pertumbuhan</a></li>
+            <li><a class="dropdown-item" href="qgis2web_2026_11_16-09_15_44_260000/index.html" target="_blank"><i class="bi bi-grid-3x3"></i> Kepadatan Penduduk</a></li>
+            <li><a class="dropdown-item" href="qgis2web_2026_11_16-09_15_44_260000/index.html" target="_blank"><i class="bi bi-gender-ambiguous"></i> Rasio Jenis Kelamin</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="navbar-search-wrapper">
+        <input type="text" class="navbar-search-input" placeholder="Cari kecamatan atau variabel demografi..." id="main-search">
+        <button class="navbar-search-btn" aria-label="Search">
+          <i class="bi bi-search"></i>
+        </button>
+      </div>
+
+      <div class="navbar-actions">
+        <button class="navbar-action-btn me-1" aria-label="Toggle Fullscreen" id="btn-fullscreen">
+          <i class="bi bi-arrows-fullscreen"></i>
+        </button>
+
+        <!-- Profile & Pengaturan Dropdown -->
+        <div class="dropdown ms-2">
+          <button class="navbar-profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+            aria-expanded="false" id="profile-dropdown">
+            <img src="assets/images/foto profil.png" alt="Profile Image" class="navbar-profile-img">
+            <span class="navbar-profile-name d-none d-md-inline">Ivan Fatechah</span>
+            <i class="bi bi-chevron-down navbar-profile-caret"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile" aria-labelledby="profile-dropdown">
+            <li class="dropdown-header">Pengaturan</li>
+              <li class="sidebar-menu-item">
+                <a href="profil.html" class="sidebar-menu-link">
+                  <i class="bi bi-person-badge-fill"></i>
+                  <span>Profil Pengguna</span>
+                </a>
+              </li>            
+              <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalAkun"><i class="bi bi-gear"></i> Pengaturan Akun</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-success" href="qgis2web_2026_11_16-09_15_44_260000/index.html" target="_blank"><i class="bi bi-globe"></i> Peta Interaktif QGIS</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <!-- END: Top Navbar -->
+
+    <!-- START: Dashboard Header Banner -->
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Dashboard Pemetaan Persebaran Penduduk</h1>
+        <p class="page-subtitle">Kabupaten Kendal Tahun 2025–2026 (20 Kecamatan) • Berbasis QGIS &amp; OpenLayers</p>
+      </div>
+      <a href="qgis2web_2026_11_16-09_15_44_260000/index.html" target="_blank" class="btn btn-success d-flex align-items-center gap-2 px-3 py-2" style="background-color: #1a4d2e; border: none;">
+        <i class="bi bi-compass-fill"></i>
+        <span>Peta Interaktif QGIS</span>
+      </a>
+    </div>
+    <!-- END: Dashboard Header Banner -->
+
+    <!-- START: 4 Kartu Indikator Kependudukan (Target Anchor Menu) -->
+    <div class="row g-4 mb-4">
+      <!-- 1. Jumlah Penduduk -->
+      <div class="col-xl-3 col-md-6" id="indikator-penduduk">
+        <div class="card card-stat h-100 d-flex flex-column justify-content-between">
+          <div>
+            <div class="card-header">
+              <span class="stat-label fw-bold text-uppercase">1. Jumlah Penduduk</span>
+              <i class="bi bi-people-fill text-success fs-5"></i>
+            </div>
+            <div class="stat-value">1.087.809 <span class="fs-6 text-muted fw-normal">Jiwa</span></div>
+            <div class="trend-badge trend-up mb-2">
+              <i class="bi bi-arrow-up-right"></i>
+              <span>+11.326 jiwa dari 2025 (1.076.483)</span>
+            </div>
+            <p class="small text-muted mb-0">
+              Tertinggi di <strong>Kecamatan Boja</strong> (90.118 jiwa / 8,28%) dan terendah di Plantungan (34.779 jiwa / 3,20%)[cite: 3].
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Laju Pertumbuhan -->
+      <div class="col-xl-3 col-md-6" id="indikator-pertumbuhan">
+        <div class="card card-stat h-100 d-flex flex-column justify-content-between">
+          <div>
+            <div class="card-header">
+              <span class="stat-label fw-bold text-uppercase">2. Laju Pertumbuhan</span>
+              <i class="bi bi-graph-up-arrow text-success fs-5"></i>
+            </div>
+            <div class="stat-value">1,05% <span class="fs-6 text-muted fw-normal">/ tahun</span></div>
+            <div class="trend-badge trend-up mb-2">
+              <i class="bi bi-check-circle"></i>
+              <span>Metode Geometrik (LPP &gt; 0)</span>
+            </div>
+            <p class="small text-muted mb-0">
+              Pertumbuhan tercepat di Boja (1,21%) serta Kangkung (1,20%), sedangkan terlambat di Sukorejo (0,83%) dan Weleri (0,88%)[cite: 3].
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Kepadatan Penduduk -->
+      <div class="col-xl-3 col-md-6" id="indikator-kepadatan">
+        <div class="card card-stat h-100 d-flex flex-column justify-content-between">
+          <div>
+            <div class="card-header">
+              <span class="stat-label fw-bold text-uppercase">3. Kepadatan Penduduk</span>
+              <i class="bi bi-grid-3x3-gap-fill text-success fs-5"></i>
+            </div>
+            <div class="stat-value">1.085 <span class="fs-6 text-muted fw-normal">jiwa/km&sup2;</span></div>
+            <div class="trend-badge trend-up mb-2">
+              <i class="bi bi-exclamation-triangle"></i>
+              <span>Rasio kesenjangan ~5 kali lipat</span>
+            </div>
+            <p class="small text-muted mb-0">
+              Terpadat di <strong>Kecamatan Kendal</strong> (2.298 jiwa/km&sup2;) dan terendah di Singorojo (473 jiwa/km&sup2;), mencerminkan distribusi spasial yang asimetris[cite: 3].
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Rasio Jenis Kelamin -->
+      <div class="col-xl-3 col-md-6" id="indikator-rasio">
+        <div class="card card-stat h-100 d-flex flex-column justify-content-between">
+          <div>
+            <div class="card-header">
+              <span class="stat-label fw-bold text-uppercase">4. Rasio Jenis Kelamin</span>
+              <i class="bi bi-gender-ambiguous text-success fs-5"></i>
+            </div>
+            <div class="stat-value">101,2 <span class="fs-6 text-muted fw-normal">L / 100 P</span></div>
+            <div class="trend-badge trend-up mb-2">
+              <i class="bi bi-balance-scale"></i>
+              <span>SR &gt; 100 (Relatif Seimbang)</span>
+            </div>
+            <p class="small text-muted mb-0">
+              Tertinggi di Ringinarum (110,3 laki-laki per 100 perempuan) dan terendah di Kangkung (97,8)[cite: 3].
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- END: 4 Kartu Indikator Kependudukan -->
+
+    <!-- START: Main Layout Grid -->
+    <div class="row g-4">
+
+      <!-- LEFT AREA: Grafik & Klasifikasi Kepadatan -->
+      <div class="col-xl-9 col-lg-8">
+        <div class="row g-4">
+
+          <!-- Grafik Analisis -->
+          <div class="col-12">
+            <div class="card mb-0">
+              <div class="card-header mb-2">
+                <h2 class="card-title">Perbandingan Dinamika Penduduk Kecamatan (2025 vs 2026)</h2>
+                <div class="d-flex gap-3 align-items-center">
+                  <div class="chart-legend-item">
+                    <span class="legend-dot bg-forest-medium"></span>
+                    <span class="chart-legend-label">Tahun 2025</span>
+                  </div>
+                  <div class="chart-legend-item">
+                    <span class="legend-dot bg-lime-accent"></span>
+                    <span class="chart-legend-label">Tahun 2026</span>
+                  </div>
+                </div>
+              </div>
+              <div id="revenue-chart"></div>
+            </div>
+          </div>
+
+          <!-- Klasifikasi Kepadatan Wilayah (Anchor: #section-klasifikasi) -->
+          <div class="col-12" id="section-klasifikasi">
+            <div class="card">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <h2 class="card-title">Klasifikasi Kepadatan Penduduk Kabupaten Kendal (2026)</h2>
+                <span class="badge bg-success-subtle text-success">4 Kelas Interval</span>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Kelas Kepadatan</th>
+                      <th>Rentang Nilai (jiwa/km&sup2;)</th>
+                      <th>Jumlah Wilayah</th>
+                      <th>Daftar Kecamatan</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="badge bg-danger">Sangat Tinggi</span></td>
+                      <td>&ge; 1.750</td>
+                      <td>4 Kecamatan</td>
+                      <td>Kendal (2.298), Weleri (2.059), Cepiring (1.861), Rowosari (1.774)</td>
+                    </tr>
+                    <tr>
+                      <td><span class="badge bg-warning text-dark">Tinggi</span></td>
+                      <td>1.250 &ndash; 1.749</td>
+                      <td>8 Kecamatan</td>
+                      <td>Ringinarum, Brangsong, Gemuh, Kaliwungu, Patebon, Boja, Kangkung, Pegandon</td>
+                    </tr>
+                    <tr>
+                      <td><span class="badge bg-info text-dark">Sedang</span></td>
+                      <td>750 &ndash; 1.249</td>
+                      <td>3 Kecamatan</td>
+                      <td>Ngampel (1.140), Kaliwungu Selatan (865), Sukorejo (821)</td>
+                    </tr>
+                    <tr>
+                      <td><span class="badge bg-success">Rendah</span></td>
+                      <td>&lt; 750</td>
+                      <td>5 Kecamatan</td>
+                      <td>Pagerruyung (741), Plantungan (712), Patean (593), Limbangan (521), Singorojo (473)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RIGHT AREA: Definisi & Interpretasi + Sumber Data -->
+      <div class="col-xl-3 col-lg-4">
+        <div class="right-panel-wrapper d-flex flex-column gap-4 h-100">
+
+          <!-- Definisi & Interpretasi Card (Anchor: #section-metodologi) -->
+          <div class="card flex-grow-1 d-flex flex-column justify-content-between mb-0" id="section-metodologi">
+            <div class="card-header mb-2">
+              <h2 class="card-title fs-5">Definisi &amp; Interpretasi</h2>
+            </div>
+
+            <div class="small text-muted d-flex flex-column gap-3">
+              <div>
+                <strong class="text-dark">1. Jumlah Penduduk:</strong><br>
+                Penduduk bertempat tinggal tetap maupun yang berada/bepergian &ge; 1 tahun pada wilayah pencacahan.
+              </div>
+              <div>
+                <strong class="text-dark">2. Laju Pertumbuhan (Geometrik):</strong><br>
+                Pertambahan penduduk per tahun (%) dengan efek majemuk (standar BPS). <code>LPP &gt; 0</code> menandakan penambahan penduduk.
+              </div>
+              <div>
+                <strong class="text-dark">3. Kepadatan Penduduk Kasar:</strong><br>
+                Rasio jumlah penduduk per km&sup2; luas wilayah administrasi (berbeda dengan kepadatan fisiologis &amp; agraris pada <em>cultivable land</em>).
+              </div>
+              <div>
+                <strong class="text-dark">4. Rasio Jenis Kelamin (SR):</strong><br>
+                Perbandingan penduduk laki-laki per 100 perempuan (<code>SR &gt; 100</code>: laki-laki lebih banyak; <code>SR &lt; 100</code>: perempuan lebih banyak).
+              </div>
+            </div>
+          </div>
+
+          <!-- Sumber Data Card (Anchor: #section-sumber-data) -->
+          <div class="promo-banner-card" id="section-sumber-data">
+            <svg class="promo-banner-bg-shape" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(50,50)">
+                <rect x="-6" y="-45" width="12" height="90" rx="6" ry="6" fill="#B4F105" />
+                <rect x="-6" y="-45" width="12" height="90" rx="6" ry="6" fill="#B4F105" transform="rotate(60)" />
+                <rect x="-6" y="-45" width="12" height="90" rx="6" ry="6" fill="#B4F105" transform="rotate(120)" />
+              </g>
+            </svg>
+
+            <h3 class="promo-title">Sumber Data &amp; Spasial</h3>
+            <p class="promo-desc mb-2">
+              • Data Tabular: BPS Kabupaten Kendal (2025–2026)[cite: 3]<br>
+              • Batas Administrasi: Shapefile 20 Kecamatan (WGS 84 / EPSG:4326)[cite: 3]<br>
+              • Platform: QGIS &amp; Plugin qgis2web
+            </p>
+            <a href="qgis2web_2026_11_16-09_15_44_260000/index.html" target="_blank" class="btn-promo text-decoration-none text-center d-block">Buka Peta QGIS</a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+    <!-- END: Main Layout Grid -->
+
+    <!-- START: Footer -->
+    <footer class="footer-custom">
+      <div class="footer-left">
+        <span class="footer-logo">
+          <i class="bi bi-map"></i> SIG Kendal
+        </span>
+        <span class="footer-separator">|</span>
+        <span class="footer-copy">&copy; 2026 Disusun oleh <strong>Ivan Fatechah</strong> (23670160)</span>
+      </div>
+      <div class="footer-right">
+        <ul class="footer-links">
+          <li><a href="index.html" class="footer-link">Dashboard GIS</a></li>
+          <li><a href="qgis2web_2026_11_16-09_15_44_260000/index.html" target="_blank" class="footer-link">Peta Interaktif QGIS</a></li>
+          <li><a href="#section-sumber-data" class="footer-link">Sumber Data</a></li>
+        </ul>
+      </div>
+    </footer>
+    <!-- END: Footer -->
+
+  </div>
+
+  <!-- Modal: Profil Pengguna -->
+  <div class="modal fade" id="modalProfil" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-person-badge me-2 text-success"></i>Profil Pengguna</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between"><strong>Nama Lengkap:</strong> <span>Ivan Fatechah</span></li>
+            <li class="list-group-item d-flex justify-content-between"><strong>NPM:</strong> <span>23670160</span></li>
+            <li class="list-group-item d-flex justify-content-between"><strong>Kelas / Mata Kuliah:</strong> <span>5B / Sistem Informasi Geografis</span></li>
+            <li class="list-group-item d-flex justify-content-between"><strong>Wilayah Kajian:</strong> <span>Kabupaten Kendal (20 Kecamatan)</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Pengaturan Akun -->
+  <div class="modal fade" id="modalAkun" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-gear-fill me-2 text-success"></i>Pengaturan Akun &amp; Sistem</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Sistem Referensi Koordinat (CRS) Default</label>
+            <input type="text" class="form-control form-control-sm" value="WGS 84 (EPSG:4326)" readonly>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Tahun Data Aktif</label>
+            <select class="form-select form-select-sm">
+              <option selected>2025 – 2026 (Komparasi BPS)</option>
+              <option>2026 (Proyeksi Terbaru)</option>
+              <option>2025 (Data Dasar)</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Tutup</button>
+          <button type="button" class="btn btn-sm btn-success" data-bs-dismiss="modal">Simpan Preferensi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/libs/apexcharts/apexcharts.min.js"></script>
+  <script src="assets/libs/flatpickr/flatpickr.min.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+
+</html>

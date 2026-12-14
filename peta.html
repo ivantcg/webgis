@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peta Interaktif QGIS - Web GIS Kabupaten Kendal (2025–2026)</title>
+
+  <!-- SEO Optimization -->
+  <meta name="description" content="Peta Interaktif QGIS Kabupaten Kendal - Ivan Fatechah (23670160)">
+  <meta name="author" content="Ivan Fatechah">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/favicon.ico">
+
+  <!-- Local Third-Party Libraries (100% Offline Compatible) -->
+  <link rel="stylesheet" href="assets/libs/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/libs/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/libs/apexcharts/apexcharts.css">
+  <link rel="stylesheet" href="assets/libs/flatpickr/flatpickr.min.css">
+
+  <!-- Main Design System & Custom Stylesheet -->
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+
+<body>
+
+  <!-- ==========================================
+         START: Sidebar / Navbar Component
+         ========================================== -->
+  <div class="sidebar-wrapper" id="sidebar">
+    <a href="index.html" class="sidebar-brand">
+      <i class="bi bi-map-fill"></i>
+      <span>SIKENDAL</span>
+    </a>
+
+    <div class="flex-grow-1 overflow-y-auto">
+      <!-- 1. Navigasi Peta -->
+      <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Navigasi Peta</div>
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-menu-item">
+            <a href="index.html" class="sidebar-menu-link" id="menu-overview">
+              <i class="bi bi-grid-fill"></i>
+              <span>Dashboard GIS</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="peta.html" class="sidebar-menu-link active">
+              <i class="bi bi-globe-americas"></i>
+              <span>Peta Interaktif QGIS</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 2. Indikator Kependudukan -->
+      <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Indikator Kependudukan</div>
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-menu-item">
+            <a href="jp.html" class="sidebar-menu-link">
+              <i class="bi bi-people-fill"></i>
+              <span>Jumlah Penduduk</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="lpp.html" class="sidebar-menu-link">
+              <i class="bi bi-graph-up-arrow"></i>
+              <span>Laju Pertumbuhan</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="kp.html" class="sidebar-menu-link">
+              <i class="bi bi-grid-3x3-gap-fill"></i>
+              <span>Kepadatan Penduduk</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="rjk.html" class="sidebar-menu-link">
+              <i class="bi bi-gender-ambiguous"></i>
+              <span>Rasio Jenis Kelamin</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 3. Analisis dan Informasi -->
+      <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Analisis dan Informasi</div>
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-menu-item">
+            <a href="index.html#section-klasifikasi" class="sidebar-menu-link">
+              <i class="bi bi-layers-half"></i>
+              <span>Klasifikasi Kepadatan</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="index.html#section-metodologi" class="sidebar-menu-link">
+              <i class="bi bi-journal-richtext"></i>
+              <span>Definisi &amp; Interpretasi</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="index.html#section-sumber-data" class="sidebar-menu-link">
+              <i class="bi bi-database-fill-check"></i>
+              <span>Sumber Data</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 4. Pengaturan -->
+      <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Pengaturan</div>
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-menu-item">
+            <a href="foto profil.png" class="sidebar-menu-link">
+              <i class="bi bi-person-badge"></i>
+              <span>Profil Pengguna</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="akun.html" class="sidebar-menu-link">
+              <i class="bi bi-gear-fill"></i>
+              <span>Pengaturan Akun</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Sidebar Profile Card -->
+    <div class="sidebar-profile">
+      <img src="assets/images/foto profil.png" alt="Ivan Fatechah" class="sidebar-profile-img"
+        onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop'">
+      <div class="sidebar-profile-info">
+        <div class="sidebar-profile-name">Ivan Fatechah</div>
+        <div class="sidebar-profile-email">NPM: 23670160 • 5B</div>
+      </div>
+    </div>
+  </div>
+  <!-- ==========================================
+         END: Sidebar Component
+         ========================================== -->
+
+
+  <!-- ==========================================
+         START: Main Content Area
+         ========================================== -->
+  <div class="main-wrapper">
+
+    <!-- START: Top Navbar Component -->
+    <header class="navbar-custom">
+      <div class="navbar-left">
+        <button class="btn-desktop-toggle d-none d-xl-flex align-items-center justify-content-center me-3"
+          id="desktop-sidebar-toggle" aria-label="Minimize Sidebar">
+          <i class="bi bi-chevron-bar-left"></i>
+        </button>
+        <button class="sidebar-toggle-btn me-2" id="sidebar-toggle" aria-label="Toggle Navigation">
+          <i class="bi bi-list"></i>
+        </button>
+
+        <!-- Quick Actions Dropdown -->
+        <div class="dropdown ms-2">
+          <button class="btn-quick-action dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+            id="quick-actions-dropdown">
+            <i class="bi bi-layers-fill"></i>
+            <span>Layer Peta Tematik</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-quick-action" aria-labelledby="quick-actions-dropdown">
+            <li class="dropdown-header">Indikator Kependudukan (2025–2026)</li>
+            <li><a class="dropdown-item" href="jp.html"><i class="bi bi-people"></i> Jumlah Penduduk</a></li>
+            <li><a class="dropdown-item" href="lpp.html"><i class="bi bi-graph-up"></i> Laju Pertumbuhan</a></li>
+            <li><a class="dropdown-item" href="kp.html"><i class="bi bi-grid-3x3"></i> Kepadatan Penduduk</a></li>
+            <li><a class="dropdown-item" href="rjk.html"><i class="bi bi-gender-ambiguous"></i> Rasio Jenis Kelamin</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Mid navbar: search pill -->
+      <div class="navbar-search-wrapper">
+        <input type="text" class="navbar-search-input" placeholder="Cari data kecamatan di Kabupaten Kendal..." id="main-search">
+        <button class="navbar-search-btn" aria-label="Search">
+          <i class="bi bi-search"></i>
+        </button>
+      </div>
+
+      <!-- Right actions -->
+      <div class="navbar-actions">
+        <button class="navbar-action-btn me-1" aria-label="Toggle Fullscreen" id="btn-fullscreen">
+          <i class="bi bi-arrows-fullscreen"></i>
+        </button>
+
+        <!-- Profile Dropdown -->
+        <div class="dropdown ms-2">
+          <button class="navbar-profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+            aria-expanded="false" id="profile-dropdown">
+            <img src="assets/images/foto profil.png" alt="Profile Image" class="navbar-profile-img">
+            <span class="navbar-profile-name d-none d-md-inline">Ivan Fatechah (5B)</span>
+            <i class="bi bi-chevron-down navbar-profile-caret"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile" aria-labelledby="profile-dropdown">
+            <li class="dropdown-header">Pengaturan</li>
+            <li><a class="dropdown-item" href="profil.html"><i class="bi bi-person-badge"></i> Profil Pengguna</a></li>
+            <li><a class="dropdown-item" href="akun.html"><i class="bi bi-gear"></i> Pengaturan Akun</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item active text-success" href="peta.html"><i class="bi bi-globe"></i> Peta Interaktif QGIS</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <!-- END: Top Navbar Component -->
+
+    <!-- START: Page Header Banner -->
+    <div class="page-header" id="peta-interaktif">
+      <div>
+        <h1 class="page-title">Peta Interaktif QGIS Kabupaten Kendal</h1>
+        <p class="page-subtitle">Visualisasi Spasial Tematik 20 Kecamatan • Proyeksi WGS 84 (EPSG:4326).</p>
+      </div>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none text-muted-green">Home</a></li>
+          <li class="breadcrumb-item text-muted-green">Navigasi Peta</li>
+          <li class="breadcrumb-item active text-main" aria-current="page">Peta Interaktif QGIS</li>
+        </ol>
+      </nav>
+    </div>
+    <!-- END: Page Header Banner -->
+
+
+    <!-- ==========================================
+         CONTENT: IFRAME PETA INTERAKTIF QGIS
+         ========================================== -->
+    <div class="container-fluid px-4 mb-4">
+      <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        
+        <!-- Toolbar Kontrol Peta -->
+        <div class="card-header bg-white border-bottom py-3 px-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div class="d-flex align-items-center">
+            <span class="badge bg-success bg-opacity-10 text-success p-2 rounded-3 me-3">
+              <i class="bi bi-globe-americas fs-5"></i>
+            </span>
+            <div>
+              <h6 class="fw-bold mb-0 text-dark">Kanvas Peta Digital (QGIS2Web)</h6>
+              <small class="text-muted">Gunakan kontrol layer di sudut kanan atas peta untuk beralih indikator tahun 2025 &amp; 2026.</small>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-sm btn-outline-secondary rounded-3" onclick="reloadMap()">
+              <i class="bi bi-arrow-clockwise me-1"></i> Muat Ulang Peta
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-success rounded-3" onclick="toggleMapFullscreen()">
+              <i class="bi bi-arrows-fullscreen me-1"></i> Layar Penuh
+            </button>
+            <a href="peta/index.html" target="_blank" class="btn btn-sm btn-success rounded-3" style="background-color: #1a4d2e;">
+              <i class="bi bi-box-arrow-up-right me-1"></i> Tab Baru
+            </a>
+          </div>
+        </div>
+
+        <!-- Kontainer Iframe Peta -->
+        <div class="position-relative w-100" id="mapContainer" style="height: 75vh; min-height: 550px; background-color: #f1f5f2;">
+          <iframe 
+            id="qgisIframe"
+            src="peta/index.html" 
+            title="Peta Interaktif QGIS Kabupaten Kendal"
+            style="width: 100%; height: 100%; border: none; display: block;"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+
+        <!-- Footer Informasi Peta -->
+        <div class="card-footer bg-light py-2 px-4 d-flex justify-content-between align-items-center flex-wrap gap-2 small text-muted">
+          <span><i class="bi bi-info-circle me-1 text-success"></i> Klik pada poligon kecamatan di dalam peta untuk melihat pop-up atribut demografi lengkap.</span>
+          <span>Sumber Batas Administrasi: RBI &amp; BPS Kabupaten Kendal</span>
+        </div>
+
+      </div>
+    </div>
+    <!-- END: Content -->
+
+    <!-- Kamus Atribut Pop-up Peta QGIS -->
+<div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <div>
+      <h6 class="fw-bold text-dark mb-1">
+        <i class="bi bi-card-list me-2 text-success"></i>Keterangan Atribut Peta (Pop-up Kecamatan)
+      </h6>
+      <p class="text-muted small mb-0">
+        Panduan membaca kode variabel pada pop-up poligon kecamatan di <strong>KENDAL GEO-DEM</strong> (tahun 2025 &amp; 2026).
+      </p>
+    </div>
+    <span class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill fw-semibold">
+      KENDAL GEO-DEM
+    </span>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-6 col-xl-3">
+      <div class="p-3 rounded-3 border bg-light h-100">
+        <div class="fw-bold text-success mb-1">JP (Jumlah Penduduk)</div>
+        <p class="text-secondary small mb-0" style="line-height: 1.55;">
+          Banyaknya penduduk yang bertempat tinggal tetap di kecamatan pada tahun terkait (satuan jiwa).
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+      <div class="p-3 rounded-3 border bg-light h-100">
+        <div class="fw-bold text-success mb-1">LPP (Laju Pertumbuhan)</div>
+        <p class="text-secondary small mb-0" style="line-height: 1.55;">
+          Persentase tingkat pertambahan penduduk per tahun yang dihitung menggunakan metode geometrik.
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+      <div class="p-3 rounded-3 border bg-light h-100">
+        <div class="fw-bold text-success mb-1">KP (Kepadatan Penduduk)</div>
+        <p class="text-secondary small mb-0" style="line-height: 1.55;">
+          Rata-rata jumlah penduduk per kilometer persegi luas wilayah (jiwa/km&sup2;).
+        </p>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+      <div class="p-3 rounded-3 border bg-light h-100">
+        <div class="fw-bold text-success mb-1">RJK (Rasio Jenis Kelamin)</div>
+        <p class="text-secondary small mb-0" style="line-height: 1.55;">
+          Perbandingan jumlah penduduk laki-laki per 100 penduduk perempuan pada wilayah dan tahun tertentu.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <!-- START: Footer Component -->
+    <footer class="footer-custom">
+      <div class="footer-left">
+        <span class="footer-logo">
+          <i class="bi bi-map"></i> SIG Kendal
+        </span>
+        <span class="footer-separator">|</span>
+        <span class="footer-copy">&copy; 2026 Disusun oleh <strong>Ivan Fatechah</strong> (23670160) &bull; UTS SIG 5B</span>
+      </div>
+      <div class="footer-right">
+        <ul class="footer-links">
+          <li><a href="index.html" class="footer-link">Dashboard GIS</a></li>
+          <li><a href="peta.html" class="footer-link">Peta QGIS</a></li>
+        </ul>
+      </div>
+    </footer>
+    <!-- END: Footer Component -->
+
+  </div>
+  <!-- ==========================================
+         END: Main Content Area
+         ========================================== -->
+
+  <!-- Local Third-Party Libraries Script dependencies -->
+  <script src="assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/libs/apexcharts/apexcharts.min.js"></script>
+  <script src="assets/libs/flatpickr/flatpickr.min.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+
+  <!-- Script Kontrol Iframe Peta -->
+  <script>
+    function reloadMap() {
+      const iframe = document.getElementById('qgisIframe');
+      iframe.src = iframe.src;
+    }
+
+    function toggleMapFullscreen() {
+      const container = document.getElementById('mapContainer');
+      if (!document.fullscreenElement) {
+        container.requestFullscreen().catch(err => {
+          alert(`Gagal masuk mode layar penuh: ${err.message}`);
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    }
+  </script>
+</body>
+
+</html>

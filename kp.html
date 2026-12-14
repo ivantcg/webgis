@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kepadatan Penduduk - Web GIS Kabupaten Kendal (2025–2026)</title>
+
+  <!-- SEO Optimization -->
+  <meta name="description" content="Sub-bab Kepadatan Penduduk - Dashboard Kependudukan Kabupaten Kendal - Ivan Fatechah (23670160)">
+  <meta name="author" content="Ivan Fatechah">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/favicon.ico">
+
+  <!-- Local Third-Party Libraries (100% Offline Compatible) -->
+  <link rel="stylesheet" href="assets/libs/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/libs/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/libs/apexcharts/apexcharts.css">
+  <link rel="stylesheet" href="assets/libs/flatpickr/flatpickr.min.css">
+
+  <!-- Main Design System & Custom Stylesheet -->
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+
+<body>
+
+  <!-- ==========================================
+         START: Sidebar / Navbar Component
+         ========================================== -->
+  <div class="sidebar-wrapper" id="sidebar">
+    <a href="index.html" class="sidebar-brand">
+      <i class="bi bi-map-fill"></i>
+      <span>SIKENDAL</span>
+    </a>
+
+    <div class="flex-grow-1 overflow-y-auto">
+      <!-- 1. Navigasi Peta -->
+      <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Navigasi Peta</div>
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-menu-item">
+            <a href="index.html" class="sidebar-menu-link" id="menu-overview">
+              <i class="bi bi-grid-fill"></i>
+              <span>Dashboard GIS</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="qgis2web_2026_11_16-09_15_44_260000/index.html" target="_blank" class="sidebar-menu-link">
+              <i class="bi bi-globe-americas"></i>
+              <span>Peta Interaktif QGIS</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 2. Indikator Kependudukan -->
+      <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Indikator Kependudukan</div>
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-menu-item">
+            <a href="jp.html" class="sidebar-menu-link">
+              <i class="bi bi-people-fill"></i>
+              <span>Jumlah Penduduk</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="lpp.html" class="sidebar-menu-link">
+              <i class="bi bi-graph-up-arrow"></i>
+              <span>Laju Pertumbuhan</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="kp.html" class="sidebar-menu-link active">
+              <i class="bi bi-grid-3x3-gap-fill"></i>
+              <span>Kepadatan Penduduk</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="rjk.html" class="sidebar-menu-link">
+              <i class="bi bi-gender-ambiguous"></i>
+              <span>Rasio Jenis Kelamin</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 3. Analisis dan Informasi -->
+      <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Analisis dan Informasi</div>
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-menu-item">
+            <a href="index.html#section-klasifikasi" class="sidebar-menu-link">
+              <i class="bi bi-layers-half"></i>
+              <span>Klasifikasi Kepadatan</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="index.html#section-metodologi" class="sidebar-menu-link">
+              <i class="bi bi-journal-richtext"></i>
+              <span>Definisi &amp; Interpretasi</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="index.html#section-sumber-data" class="sidebar-menu-link">
+              <i class="bi bi-database-fill-check"></i>
+              <span>Sumber Data</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 4. Pengaturan -->
+      <div class="sidebar-menu-section">
+        <div class="sidebar-menu-title">Pengaturan</div>
+        <ul class="sidebar-menu-list">
+          <li class="sidebar-menu-item">
+            <a href="#" class="sidebar-menu-link" data-bs-toggle="modal" data-bs-target="#modalProfil">
+              <i class="bi bi-person-badge"></i>
+              <span>Profil Pengguna</span>
+            </a>
+          </li>
+          <li class="sidebar-menu-item">
+            <a href="#" class="sidebar-menu-link" data-bs-toggle="modal" data-bs-target="#modalAkun">
+              <i class="bi bi-gear-fill"></i>
+              <span>Pengaturan Akun</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Sidebar Profile Card -->
+    <div class="sidebar-profile">
+      <img src="assets/images/foto profil.png" alt="Ivan Fatechah" class="sidebar-profile-img"
+        onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop'">
+      <div class="sidebar-profile-info">
+        <div class="sidebar-profile-name">Ivan Fatechah</div>
+        <div class="sidebar-profile-email">NPM: 23670160 • 5B</div>
+      </div>
+    </div>
+  </div>
+  <!-- ==========================================
+         END: Sidebar Component
+         ========================================== -->
+
+
+  <!-- ==========================================
+         START: Main Content Area
+         ========================================== -->
+  <div class="main-wrapper">
+
+    <!-- START: Top Navbar Component -->
+    <header class="navbar-custom">
+      <div class="navbar-left">
+        <button class="btn-desktop-toggle d-none d-xl-flex align-items-center justify-content-center me-3"
+          id="desktop-sidebar-toggle" aria-label="Minimize Sidebar">
+          <i class="bi bi-chevron-bar-left"></i>
+        </button>
+        <button class="sidebar-toggle-btn me-2" id="sidebar-toggle" aria-label="Toggle Navigation">
+          <i class="bi bi-list"></i>
+        </button>
+
+        <!-- Quick Actions Dropdown -->
+        <div class="dropdown ms-2">
+          <button class="btn-quick-action dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+            id="quick-actions-dropdown">
+            <i class="bi bi-layers-fill"></i>
+            <span>Layer Peta Tematik</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-quick-action" aria-labelledby="quick-actions-dropdown">
+            <li class="dropdown-header">Indikator Kependudukan (2025–2026)</li>
+            <li><a class="dropdown-item" href="jp.html"><i class="bi bi-people"></i> Jumlah Penduduk</a></li>
+            <li><a class="dropdown-item" href="lpp.html"><i class="bi bi-graph-up"></i> Laju Pertumbuhan</a></li>
+            <li><a class="dropdown-item" href="kp.html"><i class="bi bi-grid-3x3"></i> Kepadatan Penduduk</a></li>
+            <li><a class="dropdown-item" href="rjk.html"><i class="bi bi-gender-ambiguous"></i> Rasio Jenis Kelamin</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Mid navbar: search pill -->
+      <div class="navbar-search-wrapper">
+        <input type="text" class="navbar-search-input" placeholder="Cari data kecamatan di Kabupaten Kendal..." id="main-search">
+        <button class="navbar-search-btn" aria-label="Search">
+          <i class="bi bi-search"></i>
+        </button>
+      </div>
+
+      <!-- Right actions -->
+      <div class="navbar-actions">
+        <button class="navbar-action-btn me-1" aria-label="Toggle Fullscreen" id="btn-fullscreen">
+          <i class="bi bi-arrows-fullscreen"></i>
+        </button>
+
+        <!-- Profile Dropdown -->
+        <div class="dropdown ms-2">
+          <button class="navbar-profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+            aria-expanded="false" id="profile-dropdown">
+            <img src="assets/images/foto profil.png" alt="Profile Image" class="navbar-profile-img">
+            <span class="navbar-profile-name d-none d-md-inline">Ivan Fatechah (5B)</span>
+            <i class="bi bi-chevron-down navbar-profile-caret"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile" aria-labelledby="profile-dropdown">
+            <li class="dropdown-header">Pengaturan</li>
+            <li class="sidebar-menu-item">
+                <a href="profil.html" class="sidebar-menu-link">
+                  <i class="bi bi-person-badge-fill"></i>
+                  <span>Profil Pengguna</span>
+                </a>
+              </li>   
+            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#modalAkun"><i class="bi bi-gear"></i> Pengaturan Akun</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-success" href="qgis2web_2026_11_16-09_15_44_260000/index.html" target="_blank"><i class="bi bi-globe"></i> Peta Interaktif QGIS</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <!-- END: Top Navbar Component -->
+
+    <!-- START: Page Header Banner -->
+    <div class="page-header" id="indikator-kepadatan">
+      <div>
+        <h1 class="page-title">Kepadatan Penduduk Kasar Kabupaten Kendal</h1>
+        <p class="page-subtitle">Sub-bab Indikator Kependudukan • Komparasi Kepadatan per Kilometer Persegi (2025 dan 2026).</p>
+      </div>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none text-muted-green">Home</a></li>
+          <li class="breadcrumb-item text-muted-green">Indikator</li>
+          <li class="breadcrumb-item active text-main" aria-current="page">Kepadatan Penduduk</li>
+        </ol>
+      </nav>
+    </div>
+    <!-- END: Page Header Banner -->
+
+
+    <!-- ==========================================
+         CONTENT 1: DESKRIPSI KEPADATAN PENDUDUK
+         ========================================== -->
+    <div class="container-fluid px-4 mb-4">
+      <div class="card border-0 shadow-sm rounded-4 p-4" style="background-color: #ffffff;">
+        <h5 class="fw-bold mb-3 text-success"><i class="bi bi-info-circle-fill me-2"></i>Deskripsi &amp; Konsep Kepadatan Penduduk</h5>
+        <p class="text-secondary mb-2" style="text-align: justify; line-height: 1.7;">
+          <strong>Kepadatan Penduduk Kasar (Crude Population Density)</strong> adalah ukuran yang menunjukkan rata-rata jumlah penduduk untuk setiap 1 kilometer persegi ($km^2$) luas wilayah. Indikator ini sangat penting dalam analisis perencanaan tata ruang, pemerataan pembangunan, serta beban daya dukung lingkungan di suatu wilayah administrasi.
+        </p>
+        <p class="text-secondary mb-0" style="text-align: justify; line-height: 1.7;">
+          <strong>Interpretasi Nilai:</strong> Semakin tinggi angka kepadatan penduduk di suatu kecamatan, semakin padat pula manusia yang mendiami setiap satuan luas wilayah tersebut. Wilayah perkotaan dan pusat perdagangan umumnya memiliki tingkat kepadatan yang sangat tinggi, sementara wilayah pegunungan atau kehutanan cenderung memiliki kepadatan yang rendah.
+        </p>
+      </div>
+    </div>
+
+
+    <!-- ==========================================
+         CONTENT 2: RINGKASAN STATISTIK (SUMMARY CARDS)
+         ========================================== -->
+    <div class="container-fluid px-4 mb-4">
+      <div class="row g-3">
+        <!-- Rata-rata 2026 -->
+        <div class="col-xl-3 col-md-6">
+          <div class="card border-0 shadow-sm rounded-4 p-3 h-100" style="border-left: 5px solid #1a4d2e !important;">
+            <div class="d-flex align-items-center">
+              <div class="flex-shrink-0 bg-success bg-opacity-10 p-3 rounded-3 text-success me-3">
+                <i class="bi bi-grid-3x3-gap-fill fs-3"></i>
+              </div>
+              <div>
+                <span class="text-muted small d-block">Rata-rata Kepadatan (2026)</span>
+                <h4 class="fw-bold text-dark mb-0">1.085 jiwa/km&sup2;</h4>
+                <small class="text-success fw-semibold">Kabupaten Kendal</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rata-rata 2025 -->
+        <div class="col-xl-3 col-md-6">
+          <div class="card border-0 shadow-sm rounded-4 p-3 h-100" style="border-left: 5px solid #0dcaf0 !important;">
+            <div class="d-flex align-items-center">
+              <div class="flex-shrink-0 bg-info bg-opacity-10 p-3 rounded-3 text-info me-3">
+                <i class="bi bi-grid-3x3 fs-3"></i>
+              </div>
+              <div>
+                <span class="text-muted small d-block">Rata-rata Kepadatan (2025)</span>
+                <h4 class="fw-bold text-dark mb-0">1.074 jiwa/km&sup2;</h4>
+                <small class="text-muted">Komparasi BPS</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terpadat -->
+        <div class="col-xl-3 col-md-6">
+          <div class="card border-0 shadow-sm rounded-4 p-3 h-100" style="border-left: 5px solid #dc3545 !important;">
+            <div class="d-flex align-items-center">
+              <div class="flex-shrink-0 bg-danger bg-opacity-10 p-3 rounded-3 text-danger me-3">
+                <i class="bi bi-building-fill-exclamation fs-3"></i>
+              </div>
+              <div>
+                <span class="text-muted small d-block">Kecamatan Terpadat (2026)</span>
+                <h4 class="fw-bold text-dark mb-0">Kendal</h4>
+                <small class="text-danger fw-semibold">2.298 jiwa/km&sup2;</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terjarang -->
+        <div class="col-xl-3 col-md-6">
+          <div class="card border-0 shadow-sm rounded-4 p-3 h-100" style="border-left: 5px solid #ffc107 !important;">
+            <div class="d-flex align-items-center">
+              <div class="flex-shrink-0 bg-warning bg-opacity-10 p-3 rounded-3 text-warning me-3">
+                <i class="bi bi-tree-fill fs-3"></i>
+              </div>
+              <div>
+                <span class="text-muted small d-block">Kecamatan Terjarang (2026)</span>
+                <h4 class="fw-bold text-dark mb-0">Singorojo</h4>
+                <small class="text-warning fw-semibold">473 jiwa/km&sup2;</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==========================================
+         CONTENT 3: GRAFIK PERBANDINGAN KEPADATAN (2025 & 2026)
+         ========================================== -->
+    <div class="container-fluid px-4 mb-4">
+      <div class="card border-0 shadow-sm rounded-4 p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+          <div>
+            <h5 class="fw-bold mb-1 text-dark"><i class="bi bi-bar-chart-fill me-2 text-success"></i>Grafik Perbandingan Kepadatan Penduduk Antar Kecamatan</h5>
+            <p class="text-muted small mb-0">Komparasi tingkat kepadatan (jiwa/km²) tahun 2025 dan 2026 di Kabupaten Kendal.</p>
+          </div>
+          <!-- Tombol Filter / Switch Series Grafik -->
+          <div class="btn-group btn-group-sm shadow-sm" role="group" aria-label="Filter Grafik Kepadatan">
+            <button type="button" class="btn btn-success active" id="btn-all-chart" onclick="updateChartSeries('all')">2025 &amp; 2026</button>
+            <button type="button" class="btn btn-outline-success" id="btn-2026-chart" onclick="updateChartSeries('2026')">2026 Saja</button>
+            <button type="button" class="btn btn-outline-success" id="btn-2025-chart" onclick="updateChartSeries('2025')">2025 Saja</button>
+          </div>
+        </div>
+        <div id="chartKepadatan" style="min-height: 400px;"></div>
+      </div>
+    </div>
+
+
+    <!-- ==========================================
+         CONTENT 4: ANALISIS KEPADATAN TERTINGGI & TERENDAH
+         ========================================== -->
+    <div class="container-fluid px-4 mb-4">
+      <div class="row g-4">
+        <!-- Tertinggi -->
+        <div class="col-lg-6">
+          <div class="card border-0 shadow-sm rounded-4 p-4 h-100" style="background: linear-gradient(135deg, #fdf2f2 0%, #fde8e8 100%);">
+            <div class="d-flex align-items-center mb-3">
+              <div class="bg-danger text-white p-2 rounded-3 me-3">
+                <i class="bi bi-building-fill fs-4"></i>
+              </div>
+              <h5 class="fw-bold mb-0 text-danger">Analisis Wilayah Terpadat</h5>
+            </div>
+            <p class="text-secondary" style="text-align: justify; line-height: 1.7;">
+              Kecamatan <strong>Kendal</strong> menempati peringkat pertama sebagai wilayah terpadat di Kabupaten Kendal pada tahun 2026 dengan kepadatan mencapai <strong>2.298 jiwa/km&sup2;</strong>. Diikuti pula oleh Kecamatan <strong>Weleri</strong> (2.059 jiwa/km&sup2;) dan <strong>Cepiring</strong> (1.861 jiwa/km&sup2;). Tingginya tingkat kepadatan di wilayah perkotaan ini disebabkan oleh fungsi sentral sebagai pusat pemerintahan, pusat perdagangan regional, serta konsentrasi fasilitas pendidikan dan kesehatan.
+            </p>
+          </div>
+        </div>
+
+        <!-- Terendah -->
+        <div class="col-lg-6">
+          <div class="card border-0 shadow-sm rounded-4 p-4 h-100" style="background: linear-gradient(135deg, #f1f8f3 0%, #e1f0e5 100%);">
+            <div class="d-flex align-items-center mb-3">
+              <div class="bg-success text-white p-2 rounded-3 me-3">
+                <i class="bi bi-tree fs-4"></i>
+              </div>
+              <h5 class="fw-bold mb-0 text-success">Analisis Wilayah Terjarang</h5>
+            </div>
+            <p class="text-secondary" style="text-align: justify; line-height: 1.7;">
+              Sebaliknya, tingkat kepadatan terendah tercatat di Kecamatan <strong>Singorojo</strong> dengan hanya <strong>473 jiwa/km&sup2;</strong> pada tahun 2026, disusul oleh Kecamatan <strong>Limbangan</strong> (521 jiwa/km&sup2;) dan <strong>Patean</strong> (593 jiwa/km&sup2;). Karakteristik geografis wilayah selatan yang berupa topografi perbukitan, pegunungan, serta luasnya kawasan hutan dan perkebunan menjadikan rasio penduduk terhadap luas wilayah daratan di kecamatan ini relatif kecil.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- START: Basic Table Card Container (2 Layer: 2025 & 2026) -->
+    <div class="table-card-custom mx-4 mb-4">
+      <!-- Header Controls & Layer Switcher -->
+      <div class="table-header-control flex-wrap gap-3">
+        <!-- Layer Switcher Pills (2025 vs 2026) -->
+        <ul class="nav nav-pills" id="layerTab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active fw-semibold" id="layer2026-tab" data-bs-toggle="pill" data-bs-target="#layer2026" type="button" role="tab" aria-controls="layer2026" aria-selected="true" style="background-color: #1a4d2e;">
+              <i class="bi bi-layers-fill me-1"></i> Layer Data 2026
+            </button>
+          </li>
+          <li class="nav-item ms-2" role="presentation">
+            <button class="nav-link fw-semibold text-dark border" id="layer2025-tab" data-bs-toggle="pill" data-bs-target="#layer2025" type="button" role="tab" aria-controls="layer2025" aria-selected="false">
+              <i class="bi bi-layers me-1"></i> Layer Data 2025
+            </button>
+          </li>
+        </ul>
+
+        <!-- Search & Map Action -->
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <div class="table-search-box">
+            <i class="bi bi-search table-search-icon"></i>
+            <input type="text" class="table-search-input" id="searchKecamatan" placeholder="Cari nama kecamatan...">
+          </div>
+          <a href="qgis2web_2026_11_16-09_15_44_260000/index.html" target="_blank" class="btn-table-action text-decoration-none">
+            <i class="bi bi-map"></i> Buka Peta QGIS
+          </a>
+        </div>
+      </div>
+
+      <!-- Tab Content untuk 2 Layer -->
+      <div class="tab-content" id="layerTabContent">
+
+        <!-- ==========================================
+             LAYER 1: DATA TAHUN 2026
+             ========================================== -->
+        <div class="tab-pane fade show active" id="layer2026" role="tabpanel" aria-labelledby="layer2026-tab">
+          <div class="table-responsive">
+            <table class="table-custom" id="table2026">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Kecamatan</th>
+                  <th>Kepadatan Penduduk (jiwa/km&sup2;)</th>
+                  <th>Persentase Penduduk (%)</th>
+                  <th>Klasifikasi Kepadatan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="table-order-id">01</td>
+                  <td><div class="table-user-name">Plantungan</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>712</strong></td>
+                  <td>3,20%</td>
+                  <td><span class="badge bg-success">Rendah</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">02</td>
+                  <td><div class="table-user-name">Sukorejo</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>821</strong></td>
+                  <td>5,74%</td>
+                  <td><span class="badge bg-info text-dark">Sedang</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">03</td>
+                  <td><div class="table-user-name">Pagerruyung</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>741</strong></td>
+                  <td>3,50%</td>
+                  <td><span class="badge bg-success">Rendah</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">04</td>
+                  <td><div class="table-user-name">Patean</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>593</strong></td>
+                  <td>5,07%</td>
+                  <td><span class="badge bg-success">Rendah</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">05</td>
+                  <td><div class="table-user-name">Singorojo</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>473</strong></td>
+                  <td>5,19%</td>
+                  <td><span class="badge bg-success">Rendah (Terendah)</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">06</td>
+                  <td><div class="table-user-name">Limbangan</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>521</strong></td>
+                  <td>3,44%</td>
+                  <td><span class="badge bg-success">Rendah</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">07</td>
+                  <td><div class="table-user-name">Boja</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>1.406</strong></td>
+                  <td>8,28%</td>
+                  <td><span class="badge bg-warning text-dark">Tinggi</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">08</td>
+                  <td><div class="table-user-name">Kaliwungu</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>1.479</strong></td>
+                  <td>6,49%</td>
+                  <td><span class="badge bg-warning text-dark">Tinggi</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">09</td>
+                  <td><div class="table-user-name">Kaliwungu Selatan</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>865</strong></td>
+                  <td>5,18%</td>
+                  <td><span class="badge bg-info text-dark">Sedang</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">10</td>
+                  <td><div class="table-user-name">Brangsong</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>1.566</strong></td>
+                  <td>4,97%</td>
+                  <td><span class="badge bg-warning text-dark">Tinggi</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">11</td>
+                  <td><div class="table-user-name">Pegandon</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>1.305</strong></td>
+                  <td>3,73%</td>
+                  <td><span class="badge bg-warning text-dark">Tinggi</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">12</td>
+                  <td><div class="table-user-name">Ngampel</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>1.140</strong></td>
+                  <td>3,55%</td>
+                  <td><span class="badge bg-info text-dark">Sedang</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">13</td>
+                  <td><div class="table-user-name">Gemuh</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>1.481</strong></td>
+                  <td>5,20%</td>
+                  <td><span class="badge bg-warning text-dark">Tinggi</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">14</td>
+                  <td><div class="table-user-name">Ringinarum</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>1.676</strong></td>
+                  <td>3,62%</td>
+                  <td><span class="badge bg-warning text-dark">Tinggi</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">15</td>
+                  <td><div class="table-user-name">Weleri</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>2.059</strong></td>
+                  <td>5,73%</td>
+                  <td><span class="badge bg-danger">Sangat Tinggi</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">16</td>
+                  <td><div class="table-user-name">Rowosari</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>1.774</strong></td>
+                  <td>5,32%</td>
+                  <td><span class="badge bg-danger">Sangat Tinggi</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">17</td>
+                  <td><div class="table-user-name">Kangkung</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>1.397</strong></td>
+                  <td>5,00%</td>
+                  <td><span class="badge bg-warning text-dark">Tinggi</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">18</td>
+                  <td><div class="table-user-name">Cepiring</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>1.861</strong></td>
+                  <td>5,15%</td>
+                  <td><span class="badge bg-danger">Sangat Tinggi</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">19</td>
+                  <td><div class="table-user-name">Patebon</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>1.429</strong></td>
+                  <td>5,82%</td>
+                  <td><span class="badge bg-warning text-dark">Tinggi</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">20</td>
+                  <td><div class="table-user-name">Kendal</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong class="text-success">2.298</strong></td>
+                  <td>5,81%</td>
+                  <td><span class="badge bg-danger">Sangat Tinggi (Terpadat)</span></td>
+                </tr>
+              </tbody>
+              <tfoot class="table-light fw-bold">
+                <tr>
+                  <td colspan="2">Rata-rata Kabupaten Kendal (2026)</td>
+                  <td class="text-success">1.085 jiwa/km&sup2;</td>
+                  <td>100,00%</td>
+                  <td>Kepadatan Kasar (Crude Density)</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             LAYER 2: DATA TAHUN 2025
+             ========================================== -->
+        <div class="tab-pane fade" id="layer2025" role="tabpanel" aria-labelledby="layer2025-tab">
+          <div class="table-responsive">
+            <table class="table-custom" id="table2025">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Kecamatan</th>
+                  <th>Kepadatan Penduduk (jiwa/km&sup2;)</th>
+                  <th>Persentase Penduduk (%)</th>
+                  <th>Klasifikasi Kepadatan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="table-order-id">01</td>
+                  <td><div class="table-user-name">Plantungan</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>705</strong></td>
+                  <td>3,20%</td>
+                  <td><span class="badge bg-success">Rendah</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">02</td>
+                  <td><div class="table-user-name">Sukorejo</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>815</strong></td>
+                  <td>5,75%</td>
+                  <td><span class="badge bg-info text-dark">Sedang</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">03</td>
+                  <td><div class="table-user-name">Pagerruyung</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>733</strong></td>
+                  <td>3,50%</td>
+                  <td><span class="badge bg-success">Rendah</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">04</td>
+                  <td><div class="table-user-name">Patean</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>588</strong></td>
+                  <td>5,07%</td>
+                  <td><span class="badge bg-success">Rendah</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">05</td>
+                  <td><div class="table-user-name">Singorojo</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>468</strong></td>
+                  <td>5,19%</td>
+                  <td><span class="badge bg-success">Rendah (Terendah)</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">06</td>
+                  <td><div class="table-user-name">Limbangan</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>516</strong></td>
+                  <td>3,44%</td>
+                  <td><span class="badge bg-success">Rendah</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">07</td>
+                  <td><div class="table-user-name">Boja</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>1.389</strong></td>
+                  <td>8,27%</td>
+                  <td><span class="badge bg-warning text-dark">Tinggi</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">08</td>
+                  <td><div class="table-user-name">Kaliwungu</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>1.464</strong></td>
+                  <td>6,49%</td>
+                  <td><span class="badge bg-warning text-dark">Tinggi</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">09</td>
+                  <td><div class="table-user-name">Kaliwungu Selatan</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>855</strong></td>
+                  <td>5,18%</td>
+                  <td><span class="badge bg-info text-dark">Sedang</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">10</td>
+                  <td><div class="table-user-name">Brangsong</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>1.549</strong></td>
+                  <td>4,97%</td>
+                  <td><span class="badge bg-warning text-dark">Tinggi</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">11</td>
+                  <td><div class="table-user-name">Pegandon</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>1.291</strong></td>
+                  <td>3,73%</td>
+                  <td><span class="badge bg-warning text-dark">Tinggi</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">12</td>
+                  <td><div class="table-user-name">Ngampel</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>1.128</strong></td>
+                  <td>3,55%</td>
+                  <td><span class="badge bg-info text-dark">Sedang</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">13</td>
+                  <td><div class="table-user-name">Gemuh</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>1.465</strong></td>
+                  <td>5,19%</td>
+                  <td><span class="badge bg-warning text-dark">Tinggi</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">14</td>
+                  <td><div class="table-user-name">Ringinarum</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>1.658</strong></td>
+                  <td>3,62%</td>
+                  <td><span class="badge bg-warning text-dark">Tinggi</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">15</td>
+                  <td><div class="table-user-name">Weleri</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>2.041</strong></td>
+                  <td>5,74%</td>
+                  <td><span class="badge bg-danger">Sangat Tinggi</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">16</td>
+                  <td><div class="table-user-name">Rowosari</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>1.754</strong></td>
+                  <td>5,32%</td>
+                  <td><span class="badge bg-danger">Sangat Tinggi</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">17</td>
+                  <td><div class="table-user-name">Kangkung</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>1.380</strong></td>
+                  <td>5,00%</td>
+                  <td><span class="badge bg-warning text-dark">Tinggi</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">18</td>
+                  <td><div class="table-user-name">Cepiring</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>1.843</strong></td>
+                  <td>5,15%</td>
+                  <td><span class="badge bg-danger">Sangat Tinggi</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">19</td>
+                  <td><div class="table-user-name">Patebon</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong>1.415</strong></td>
+                  <td>5,82%</td>
+                  <td><span class="badge bg-warning text-dark">Tinggi</span></td>
+                </tr>
+                <tr>
+                  <td class="table-order-id">20</td>
+                  <td><div class="table-user-name">Kendal</div><div class="table-user-sub">Kabupaten Kendal</div></td>
+                  <td><strong class="text-success">2.276</strong></td>
+                  <td>5,81%</td>
+                  <td><span class="badge bg-danger">Sangat Tinggi (Terpadat)</span></td>
+                </tr>
+              </tbody>
+              <tfoot class="table-light fw-bold">
+                <tr>
+                  <td colspan="2">Rata-rata Kabupaten Kendal (2025)</td>
+                  <td>1.074 jiwa/km&sup2;</td>
+                  <td>100,00%</td>
+                  <td>Kepadatan Kasar (Crude Density)</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Controls -->
+      <div class="table-footer-control">
+        <span class="table-pagination-info">Menampilkan Kepadatan Penduduk 20 Kecamatan di Kabupaten Kendal (BPS 2025 &amp; 2026)</span>
+      </div>
+    </div>
+    <!-- END: Basic Table Card Container -->
+
+    <!-- START: Footer Component -->
+    <footer class="footer-custom">
+      <div class="footer-left">
+        <span class="footer-logo">
+          <i class="bi bi-map"></i> SIG Kendal
+        </span>
+        <span class="footer-separator">|</span>
+        <span class="footer-copy">&copy; 2026 Disusun oleh <strong>Ivan Fatechah</strong> (23670160)</span>
+      </div>
+      <div class="footer-right">
+        <ul class="footer-links">
+          <li><a href="index.html" class="footer-link">Dashboard GIS</a></li>
+          <li><a href="qgis2web_2026_11_16-09_15_44_260000/index.html" target="_blank" class="footer-link">Peta QGIS</a></li>
+        </ul>
+      </div>
+    </footer>
+    <!-- END: Footer Component -->
+
+  </div>
+  <!-- ==========================================
+         END: Main Content Area
+         ========================================== -->
+
+  <!-- Modal: Profil Pengguna -->
+  <div class="modal fade" id="modalProfil" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-person-badge me-2 text-success"></i>Profil Pengguna</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between"><strong>Nama Lengkap:</strong> <span>Ivan Fatechah</span></li>
+            <li class="list-group-item d-flex justify-content-between"><strong>NPM:</strong> <span>23670160</span></li>
+            <li class="list-group-item d-flex justify-content-between"><strong>Kelas / Mata Kuliah:</strong> <span>5B / Sistem Informasi Geografis</span></li>
+            <li class="list-group-item d-flex justify-content-between"><strong>Wilayah Kajian:</strong> <span>Kabupaten Kendal (20 Kecamatan)</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Pengaturan Akun -->
+  <div class="modal fade" id="modalAkun" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-gear-fill me-2 text-success"></i>Pengaturan Akun &amp; Sistem</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Sistem Referensi Koordinat (CRS)</label>
+            <input type="text" class="form-control form-control-sm" value="WGS 84 (EPSG:4326)" readonly>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Tahun Data Aktif</label>
+            <select class="form-select form-select-sm">
+              <option selected>2025 – 2026 (Komparasi BPS)</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Tutup</button>
+          <button type="button" class="btn btn-sm btn-success" data-bs-dismiss="modal">Simpan Preferensi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local Third-Party Libraries Script dependencies -->
+  <script src="assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/libs/apexcharts/apexcharts.min.js"></script>
+  <script src="assets/libs/flatpickr/flatpickr.min.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+
+  <!-- Script Interaktif: Pencarian Kecamatan & Grafik Komparasi Kepadatan ApexCharts (2025 & 2026) -->
+  <script>
+    document.getElementById('searchKecamatan').addEventListener('keyup', function () {
+      const filter = this.value.toLowerCase();
+      const rows = document.querySelectorAll('#table2026 tbody tr, #table2025 tbody tr');
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(filter) ? '' : 'none';
+      });
+    });
+
+    let chartKepadatan;
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const kp2025 = [705, 815, 733, 588, 468, 516, 1389, 1464, 855, 1549, 1291, 1128, 1465, 1658, 2041, 1754, 1380, 1843, 1415, 2276];
+      const kp2026 = [712, 821, 741, 593, 473, 521, 1406, 1479, 865, 1566, 1305, 1140, 1481, 1676, 2059, 1774, 1397, 1861, 1429, 2298];
+      const categories = ['Plantungan', 'Sukorejo', 'Pagerruyung', 'Patean', 'Singorojo', 'Limbangan', 'Boja', 'Kaliwungu', 'Kaliwungu Selatan', 'Brangsong', 'Pegandon', 'Ngampel', 'Gemuh', 'Ringinarum', 'Weleri', 'Rowosari', 'Kangkung', 'Cepiring', 'Patebon', 'Kendal'];
+
+      var options = {
+        series: [
+          { name: 'Kepadatan 2025 (jiwa/km²)', data: kp2025 },
+          { name: 'Kepadatan 2026 (jiwa/km²)', data: kp2026 }
+        ],
+        chart: {
+          type: 'bar',
+          height: 400,
+          toolbar: { show: true }
+        },
+        plotOptions: {
+          bar: {
+            horizontal: false,
+            columnWidth: '55%',
+            borderRadius: 4
+          }
+        },
+        colors: ['#6c757d', '#1a4d2e'],
+        dataLabels: { enabled: false },
+        stroke: { show: true, width: 2, colors: ['transparent'] },
+        xaxis: {
+          categories: categories,
+          labels: { rotate: -45, style: { fontSize: '11px' } }
+        },
+        yaxis: {
+          title: { text: 'Kepadatan Penduduk (jiwa/km²)' }
+        },
+        fill: { opacity: 1 },
+        tooltip: {
+          y: {
+            formatter: function (val) {
+              return val.toLocaleString('id-ID') + " jiwa/km²";
+            }
+          }
+        },
+        legend: { position: 'top', horizontalAlign: 'right' }
+      };
+
+      chartKepadatan = new ApexCharts(document.querySelector("#chartKepadatan"), options);
+      chartKepadatan.render();
+    });
+
+    function updateChartSeries(type) {
+      const kp2025 = [705, 815, 733, 588, 468, 516, 1389, 1464, 855, 1549, 1291, 1128, 1465, 1658, 2041, 1754, 1380, 1843, 1415, 2276];
+      const kp2026 = [712, 821, 741, 593, 473, 521, 1406, 1479, 865, 1566, 1305, 1140, 1481, 1676, 2059, 1774, 1397, 1861, 1429, 2298];
+
+      ['all', '2026', '2025'].forEach(t => {
+        const btn = document.getElementById(`btn-${t}-chart`);
+        if(btn) {
+          btn.className = t === type ? 'btn btn-success active' : 'btn btn-outline-success';
+        }
+      });
+
+      if (type === 'all') {
+        chartKepadatan.updateSeries([
+          { name: 'Kepadatan 2025 (jiwa/km²)', data: kp2025 },
+          { name: 'Kepadatan 2026 (jiwa/km²)', data: kp2026 }
+        ]);
+      } else if (type === '2026') {
+        chartKepadatan.updateSeries([
+          { name: 'Kepadatan 2026 (jiwa/km²)', data: kp2026 }
+        ]);
+      } else if (type === '2025') {
+        chartKepadatan.updateSeries([
+          { name: 'Kepadatan 2025 (jiwa/km²)', data: kp2025 }
+        ]);
+      }
+    }
+  </script>
+</body>
+
+</html>
